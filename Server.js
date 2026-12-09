@@ -12,17 +12,19 @@ import aiLimiter from "./middleware/aiLimiter.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const clientOrigin = (process.env.CLIENT_ORIGIN || "https://pulsee-frontend-queq0vr12-justinnov.vercel.app")
+    .replace(/\/+$/, "");
 
 app.use(middleware);
 app.use(helmet());
 app.use(cors({
-    origin: process.env.CLIENT_ORIGIN || "https://pulsee-frontend-queq0vr12-justinnov.vercel.app/",
+    origin: clientOrigin,
     credentials: true
 }));
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
-app.get("/api/ai", (_req, res) => {
+app.get("/api/ai/chat", (_req, res) => {
     res.json({
         status: "ok",
         message: "AI route is working"
