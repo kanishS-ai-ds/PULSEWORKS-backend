@@ -26,7 +26,7 @@ app.get("/api/ai", (_req, res) => {
     res.json({
         status: "ok",
         message: "AI route is working"
-    });
+    }); 
 });
 
 
